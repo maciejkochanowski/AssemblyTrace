@@ -11,3 +11,4 @@ recursive-include validation/external_20261008/fixtures *.json *.sam.gz *.gff3 *
 include validation/results_v050/whole_genome_alignment.paf
 include validation/results_v050/whole_genome_bouras_summary.json
 include validation/external/README.md
+recursive-include docs/guide/img *.png *.jpg *.svg
