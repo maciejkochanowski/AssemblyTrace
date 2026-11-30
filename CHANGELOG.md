@@ -91,7 +91,7 @@ dated acceptance reports remain valid for those builds.
 
 - Fixed GFF3 `Parent` attribute parsing when an identifier contains a percent-encoded comma (`%2C`). List separators are now recognized before percent-decoding, preventing false `MISSING_PARENT` errors.
 - Added independent validation of authentic public ONT FASTQ (634 bp), Medaka consensus BAM (25 alignments, 7 zero-length query records), and 14 Illumina alignments from SRR26899115, with pinned SHA-256 values.
-- Re-ran Identity Engine on three real *Pseudoterranova decipiens* assemblies and independently verified results with Biopython/BLAKE2b-256.
+- Re-ran Identity Engine on three real Anisakidae (anisakid nematode) assemblies and independently verified results with Biopython/BLAKE2b-256.
 - Audited historical BUSCO JSON against two assemblies: no authenticated input fingerprint or comparable metrics, correctly reported as `unknown` rather than proof of consistency.
 - No new claim of biological ONT read-level sensitivity, full RefSeq integration, or CRAM CLI validation.
 - Public Medaka fixtures are deliberately excluded from the redistributable source release due to their separate upstream license; download with `validation/fetch_public_medaka.py`.
@@ -110,10 +110,10 @@ dated acceptance reports remain valid for those builds.
 ## 0.5.0 — 2026-10-08
 
 - Added reproducible validation of published biological error windows with independent Biopython alignment and 31 negative controls.
-- Added 160-window semi-synthetic challenge from authentic *Pseudoterranova decipiens* genome sequences (40 SNV, 40 INS, 40 DEL, 40 unchanged).
+- Added 160-window semi-synthetic challenge from authentic Anisakidae genome sequences (40 SNV, 40 INS, 40 DEL, 40 unchanged).
 - Added a conservative, bounded, independent whole-genome comparison benchmark for nine published ONT-only versus curated bacterial genomes (31,261,168 bp; 32 events; 37 changed bases).
 - Validated AssemblyTrace's PAF event extraction on the independently generated full-genome alignment representation (32/32).
-- Rechecked identity on actual *Pseudoterranova* assembly versions (5,934 and 5,901 exact matches in two distinct comparisons).
+- Rechecked identity on actual Anisakidae assembly versions (5,934 and 5,901 exact matches in two distinct comparisons).
 - Added external pysam SAM/BAM/CRAM round-trip validation record (4/4 alignment records; library-level, not full AssemblyTrace CRAM integration).
 - Prepared JOSS-format manuscript, verified bibliography, source hashes, and scientific validation dossier.
 - Added ten regression tests for the external benchmark utilities; core functional modules otherwise preserved.
