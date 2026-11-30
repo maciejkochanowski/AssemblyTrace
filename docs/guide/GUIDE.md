@@ -189,13 +189,13 @@ or log that made it in the project (AssemblyTrace reads them), or re-create the 
 ## Step by step in the browser
 
 **1. Open the page.** Go to [maciejkochanowski.github.io/AssemblyTrace](https://maciejkochanowski.github.io/AssemblyTrace/).
-Wait until the status bar says *Ready: AssemblyTrace 1.1.0 is loaded*. The first visit downloads the Python runtime
+Wait until the status line below the page header says *Ready: AssemblyTrace 1.1.0 is loaded*. The first visit downloads the Python runtime
 (about 20 MB) from the jsDelivr CDN and AssemblyTrace itself from the site; nothing else is loaded and nothing is sent.
 
-![Start page of the browser app: title, the green box "Your files stay on your computer", the status "Ready: AssemblyTrace 1.1.0 is loaded" and the "Audit a project" section](img/browser-start.jpg)
+![The status line "Ready: AssemblyTrace 1.1.0 is loaded" and the "Audit a project" section: a short description, two file choosers (A project folder, Or individual files) and the buttons "Run the audit" and "Try the example project"](img/browser-start.jpg)
 
-*Figure 4. The start page. Below the "Audit a project" text are two file choosers (a project folder, or individual
-files) and the buttons "Run the audit" and "Try the example project".*
+*Figure 4. The status line and the "Audit a project" section. Click a box to choose a project folder or individual
+files; the box then names what was chosen.*
 
 **2. Try the example project.** Click *Try the example project*. The page scans the small example bundled with
 AssemblyTrace (three FASTA files and six other files) and shows the verdict, key numbers and findings within a second
@@ -814,7 +814,7 @@ differ, not which bases are right.
 
 Please cite the archived software. The concept DOI always resolves to the newest version:
 
-> Kochanowski, M. AssemblyTrace [software]. Zenodo. <https://doi.org/10.5281/zenodo.24668118>
+> Kochanowski, M., & Dąbrowska, J. AssemblyTrace [software]. Zenodo. <https://doi.org/10.5281/zenodo.24668118>
 
 For full reproducibility, cite the version DOI of the release you used, listed on the Zenodo page, and give the
 version number (`assemblytrace --version`). [CITATION.cff](../../CITATION.cff) in the repository holds the same

@@ -87,9 +87,9 @@ go together were made from the same assembly version.
 
 **Step 1. Open the browser app.**
 
-Go to <https://maciejkochanowski.github.io/AssemblyTrace/> and wait for the status bar.
+Go to <https://maciejkochanowski.github.io/AssemblyTrace/> and wait for the status line below the page header.
 
-- Expected result: the status bar reads "Ready: AssemblyTrace 1.1.0 is loaded".
+- Expected result: the status line below the page header reads "Ready: AssemblyTrace 1.1.0 is loaded".
 - Note: the page downloads only the Python runtime (Pyodide, from the jsDelivr CDN) and AssemblyTrace itself. Your
   files are read inside the browser tab and are never uploaded.
 
@@ -288,7 +288,7 @@ project data, and run Step 14 again before submission or archiving.
 
 ## Citation and links
 
-- Software citation (concept DOI, all versions): Kochanowski, M. AssemblyTrace [software]. Zenodo.
+- Software citation (concept DOI, all versions): Kochanowski, M., & Dąbrowska, J. AssemblyTrace [software]. Zenodo.
   <https://doi.org/10.5281/zenodo.24668118>. Cite the version DOI shown on the Zenodo page for the release you used.
 - User guide: <https://maciejkochanowski.github.io/AssemblyTrace/guide/>
 - Browser app: <https://maciejkochanowski.github.io/AssemblyTrace/>

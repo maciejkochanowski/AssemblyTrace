@@ -312,11 +312,26 @@ function renderDiff(r, log) {
 
 // ---- wiring -----------------------------------------------------------------------------
 
+// Each file chooser shows what it holds, since the native control is hidden under its drop zone.
+function showChosen() {
+  for (const id of ['folder', 'files', 'fasta-a', 'fasta-b']) {
+    const input = $(id);
+    const list = Array.from(input.files || []);
+    let text = '';
+    if (list.length === 1 && !input.webkitdirectory) text = list[0].name;
+    else if (list.length && input.webkitdirectory) {
+      text = `${(list[0].webkitRelativePath || '').split('/')[0] || 'folder'}/ (${plural(list.length, 'file')})`;
+    } else if (list.length) text = plural(list.length, 'file');
+    $(`${id}-chosen`).textContent = text;
+    input.closest('.drop').classList.toggle('has-file', list.length > 0);
+  }
+}
+
 function init() {
-  $('folder').addEventListener('change', (e) => { $('files').value = ''; choose(e.target.files, true); });
-  $('files').addEventListener('change', (e) => { $('folder').value = ''; choose(e.target.files, false); });
-  $('fasta-a').addEventListener('change', updateButtons);
-  $('fasta-b').addEventListener('change', updateButtons);
+  $('folder').addEventListener('change', (e) => { $('files').value = ''; showChosen(); choose(e.target.files, true); });
+  $('files').addEventListener('change', (e) => { $('folder').value = ''; showChosen(); choose(e.target.files, false); });
+  $('fasta-a').addEventListener('change', () => { showChosen(); updateButtons(); });
+  $('fasta-b').addEventListener('change', () => { showChosen(); updateButtons(); });
   $('run-audit').addEventListener('click', () => run('audit', 'audit', { files: selection, name: selectionName },
     renderAudit, 'The audit stopped with an error'));
   $('run-example').addEventListener('click', () => run('audit', 'example', {}, renderAudit,

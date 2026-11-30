@@ -3,32 +3,32 @@
   <desc id="rl-desc">The result is chosen from the findings. If any finding is a problem, the result is FAIL: at least one file is damaged, out of date or contradicts what the workflow records say; typical causes are a file made from a version older than the release, a record contradicted by the content, a broken derivation chain, a stale index or a corrupt file; fix or re-create the files listed under Problems and scan again; exit code 2. Otherwise, if any finding needs review, the result is REVIEW: nothing is clearly broken but some questions could not be settled from the files alone; typical causes are a release that was not declared, a file that is undecided or made from an older version, or a step done only on older versions; declare the release with --latest and trace or re-create the files the findings name; exit code 0, or 3 with --fail-on-review. Otherwise the result is PASS: every file is intact and nothing contradicts the latest version or the workflow records; use or submit the data and keep report.html and the lockfile with them; exit code 0.</desc>
   <defs>
     <marker id="rl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#59636e"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5d6e"/>
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="999" height="571" rx="14" fill="#ffffff" stroke="#d5dae0"/>
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" fill="#1b1f24">
+  <rect x="0.5" y="0.5" width="999" height="571" rx="14" fill="#ffffff" stroke="#d3dde5"/>
+  <g font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" fill="#14283a">
     <text x="40" y="40" font-size="17" font-weight="700">What the result means and what to do</text>
 
     <!-- questions -->
     <g>
-      <rect x="40" y="60" width="260" height="50" rx="8" fill="#f6f7f9" stroke="#59636e" stroke-width="1.3"/>
-      <rect x="370" y="60" width="260" height="50" rx="8" fill="#f6f7f9" stroke="#59636e" stroke-width="1.3"/>
-      <rect x="700" y="60" width="260" height="50" rx="8" fill="#f6f7f9" stroke="#59636e" stroke-width="1.3"/>
+      <rect x="40" y="60" width="260" height="50" rx="8" fill="#f5f8fa" stroke="#4a5d6e" stroke-width="1.3"/>
+      <rect x="370" y="60" width="260" height="50" rx="8" fill="#f5f8fa" stroke="#4a5d6e" stroke-width="1.3"/>
+      <rect x="700" y="60" width="260" height="50" rx="8" fill="#f5f8fa" stroke="#4a5d6e" stroke-width="1.3"/>
       <g font-size="14" font-weight="700" text-anchor="middle">
         <text x="170" y="90">Is any finding a problem?</text>
         <text x="500" y="90">Does any finding need review?</text>
         <text x="830" y="90">Nothing to fix or check</text>
       </g>
     </g>
-    <g stroke="#59636e" stroke-width="1.8" marker-end="url(#rl-arrow)">
+    <g stroke="#4a5d6e" stroke-width="1.8" marker-end="url(#rl-arrow)">
       <line x1="302" y1="85" x2="366" y2="85"/>
       <line x1="632" y1="85" x2="696" y2="85"/>
       <line x1="170" y1="112" x2="170" y2="146"/>
       <line x1="500" y1="112" x2="500" y2="146"/>
       <line x1="830" y1="112" x2="830" y2="146"/>
     </g>
-    <g font-size="12.5" fill="#59636e">
+    <g font-size="12.5" fill="#4a5d6e">
       <text x="334" y="78" text-anchor="middle">no</text>
       <text x="664" y="78" text-anchor="middle">no</text>
       <text x="180" y="134">yes</text>
@@ -36,20 +36,20 @@
     </g>
 
     <!-- cards -->
-    <rect x="40" y="150" width="260" height="374" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
-    <path d="M52 150 h236 a12 12 0 0 1 12 12 v36 h-260 v-36 a12 12 0 0 1 12 -12 z" fill="#fdeaea" stroke="#c62828" stroke-width="2"/>
-    <rect x="370" y="150" width="260" height="374" rx="12" fill="#ffffff" stroke="#9a6700" stroke-width="2"/>
-    <path d="M382 150 h236 a12 12 0 0 1 12 12 v36 h-260 v-36 a12 12 0 0 1 12 -12 z" fill="#fdf3dc" stroke="#9a6700" stroke-width="2"/>
-    <rect x="700" y="150" width="260" height="374" rx="12" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
-    <path d="M712 150 h236 a12 12 0 0 1 12 12 v36 h-260 v-36 a12 12 0 0 1 12 -12 z" fill="#e7f5ea" stroke="#1a7f37" stroke-width="2"/>
+    <rect x="40" y="150" width="260" height="374" rx="12" fill="#ffffff" stroke="#a63a30" stroke-width="2"/>
+    <path d="M52 150 h236 a12 12 0 0 1 12 12 v36 h-260 v-36 a12 12 0 0 1 12 -12 z" fill="#f6e4e1" stroke="#a63a30" stroke-width="2"/>
+    <rect x="370" y="150" width="260" height="374" rx="12" fill="#ffffff" stroke="#8f620f" stroke-width="2"/>
+    <path d="M382 150 h236 a12 12 0 0 1 12 12 v36 h-260 v-36 a12 12 0 0 1 12 -12 z" fill="#f7eedc" stroke="#8f620f" stroke-width="2"/>
+    <rect x="700" y="150" width="260" height="374" rx="12" fill="#ffffff" stroke="#1d6b52" stroke-width="2"/>
+    <path d="M712 150 h236 a12 12 0 0 1 12 12 v36 h-260 v-36 a12 12 0 0 1 12 -12 z" fill="#e6f1ec" stroke="#1d6b52" stroke-width="2"/>
     <g font-size="21" font-weight="800" letter-spacing="1">
-      <text x="60" y="182" fill="#c62828">FAIL</text>
-      <text x="390" y="182" fill="#9a6700">REVIEW</text>
-      <text x="720" y="182" fill="#1a7f37">PASS</text>
+      <text x="60" y="182" fill="#a63a30">FAIL</text>
+      <text x="390" y="182" fill="#8f620f">REVIEW</text>
+      <text x="720" y="182" fill="#1d6b52">PASS</text>
     </g>
 
     <!-- section labels -->
-    <g font-size="12" font-weight="700" fill="#59636e">
+    <g font-size="12" font-weight="700" fill="#4a5d6e">
       <text x="60" y="224">WHAT IT MEANS</text>
       <text x="390" y="224">WHAT IT MEANS</text>
       <text x="720" y="224">WHAT IT MEANS</text>
@@ -66,7 +66,7 @@
       <text x="60" y="244">At least one file is damaged,</text>
       <text x="60" y="262">out of date or contradicts</text>
       <text x="60" y="280">what the workflow records say.</text>
-      <g fill="#c62828"><rect x="60" y="321" width="7" height="7"/><rect x="60" y="357" width="7" height="7"/><rect x="60" y="375" width="7" height="7"/></g>
+      <g fill="#a63a30"><rect x="60" y="321" width="7" height="7"/><rect x="60" y="357" width="7" height="7"/><rect x="60" y="375" width="7" height="7"/></g>
       <text x="76" y="328">file made from a version</text>
       <text x="76" y="346">older than the release</text>
       <text x="76" y="364">record contradicted by content</text>
@@ -80,7 +80,7 @@
       <text x="390" y="244">Nothing is clearly broken, but</text>
       <text x="390" y="262">some questions could not be</text>
       <text x="390" y="280">settled from the files alone.</text>
-      <g fill="#9a6700"><rect x="390" y="321" width="7" height="7"/><rect x="390" y="339" width="7" height="7"/><rect x="390" y="375" width="7" height="7"/></g>
+      <g fill="#8f620f"><rect x="390" y="321" width="7" height="7"/><rect x="390" y="339" width="7" height="7"/><rect x="390" y="375" width="7" height="7"/></g>
       <text x="406" y="328">release not declared</text>
       <text x="406" y="346">file undecided, or made from</text>
       <text x="406" y="364">an older version</text>
@@ -94,7 +94,7 @@
       <text x="720" y="244">Every file is intact; nothing</text>
       <text x="720" y="262">contradicts the latest version</text>
       <text x="720" y="280">or the workflow records.</text>
-      <g fill="#1a7f37"><rect x="720" y="321" width="7" height="7"/><rect x="720" y="339" width="7" height="7"/><rect x="720" y="357" width="7" height="7"/></g>
+      <g fill="#1d6b52"><rect x="720" y="321" width="7" height="7"/><rect x="720" y="339" width="7" height="7"/><rect x="720" y="357" width="7" height="7"/></g>
       <text x="736" y="328">integrity of every file</text>
       <text x="736" y="346">every version-bound file</text>
       <text x="736" y="364">workflow records and chains</text>
@@ -104,15 +104,15 @@
     </g>
 
     <!-- exit codes -->
-    <g font-size="12" fill="#59636e">
-      <line x1="60" y1="492" x2="280" y2="492" stroke="#d5dae0"/>
-      <line x1="390" y1="492" x2="610" y2="492" stroke="#d5dae0"/>
-      <line x1="720" y1="492" x2="940" y2="492" stroke="#d5dae0"/>
+    <g font-size="12" fill="#4a5d6e">
+      <line x1="60" y1="492" x2="280" y2="492" stroke="#d3dde5"/>
+      <line x1="390" y1="492" x2="610" y2="492" stroke="#d3dde5"/>
+      <line x1="720" y1="492" x2="940" y2="492" stroke="#d3dde5"/>
       <text x="60" y="512">Command line: exit code 2</text>
       <text x="390" y="512">Exit code 0, or 3 with <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--fail-on-review</tspan></text>
       <text x="720" y="512">Command line: exit code 0</text>
     </g>
 
-    <text x="40" y="552" font-size="12.5" fill="#59636e">Undecided is a valid answer: the content of the file fits two or more versions equally well, so the files alone cannot say more.</text>
+    <text x="40" y="552" font-size="12.5" fill="#4a5d6e">Undecided is a valid answer: the content of the file fits two or more versions equally well, so the files alone cannot say more.</text>
   </g>
 </svg>

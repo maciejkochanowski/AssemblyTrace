@@ -9,120 +9,243 @@
 <meta name="description" content="Run AssemblyTrace in your browser: find the assembly versions of a genome project, how they differ and which version each file was made from. Your files never leave your computer.">
 <title>AssemblyTrace in your browser</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the tools</a>
 
-<header class="site">
+<header class="field">
   <div class="wrap">
-    <p class="brand">AssemblyTrace</p>
-    <h1>Audit genome assembly versions in your browser</h1>
-    <p class="lede">Find which assembly versions a genome project holds, how exactly they differ, and which version
-      each annotation, alignment and QC report was made from. This page runs the AssemblyTrace command-line tool
-      for you, with nothing to install.</p>
-    <nav class="topnav" aria-label="Site">
-      <a href="guide/">User guide</a>
-      <a href="https://github.com/maciejkochanowski/AssemblyTrace">Source code on GitHub</a>
-    </nav>
+    <div class="bar">
+      <a class="wordmark" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="16" r="3.2" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><circle cx="26" cy="16" r="3.2" fill="currentColor"/><circle cx="26" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>AssemblyTrace</a>
+      <nav class="topnav" aria-label="Site">
+        <a href="guide/">User guide</a>
+        <a href="https://github.com/maciejkochanowski/AssemblyTrace">Source code on GitHub</a>
+        <a href="#cite">How to cite</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="hero-grid">
+      <h1>Which assembly version was each file made from?</h1>
+      <div class="hero-side">
+      <p class="lede">AssemblyTrace finds the assembly versions in a genome project, lists every difference
+        between them and checks each annotation, alignment, variant call set and QC report against them. This page
+        runs it in your browser with nothing to install, and your files never leave your computer.</p>
+      <div class="hero-actions">
+        <a class="button-light" href="#audit">Audit a project</a>
+        <a class="button-ghost" href="guide/">Read the user guide</a>
+      </div>
+      </div>
+      </div>
+
+      <figure class="plate">
+        <div class="plate-scroll">
+<!--PLATE-->
+<svg viewBox="0 0 1200 400" role="img" aria-labelledby="plate-title plate-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="plate-title">A genome project as AssemblyTrace sees it</title>
+<desc id="plate-desc">Three assembly files: draft.fasta, the draft; polished.fa.gz, made from it by polish.sh with 20 changes, one of them at ctg1:4,700 where T became G; and final_renamed.fa, the same sequences with renamed contigs, declared as the release. The annotation genes.gff3 and the QUAST report fit the draft and are to review. The variant calls calls.vcf fit the draft and their REF alleles rule out the release, a problem. The alignment, the proteins and the BUSCO summary fit the release sequences. The raw reads are not tied to a version. Result: FAIL.</desc>
+<g class="in t1"><rect class="pl-frame" x="40" y="160" width="210" height="80" rx="2"/><text class="pl-file" x="56" y="188">draft.fasta</text><text class="pl-role" x="56" y="210">draft</text><text class="pl-dig" x="56" y="229">bbfk2e3q8OFOr8nBkrxBKD…</text></g>
+<g class="in t1"><rect class="pl-frame" x="460" y="160" width="210" height="80" rx="2"/><text class="pl-file" x="476" y="188">polished.fa.gz</text><text class="pl-role" x="476" y="210">polished</text><text class="pl-dig" x="476" y="229">SRbUiQlfY5dNNj6xXA5Okb…</text></g>
+<g class="in t1"><rect class="pl-frame" x="800" y="160" width="210" height="80" rx="2"/><text class="pl-file" x="816" y="188">final_renamed.fa</text><text class="pl-role" x="816" y="210">declared release</text><text class="pl-dig" x="816" y="229">4IEnYo8hi-mKaIeGpioAQj…</text></g>
+<path class="pl-edge draw t2" pathLength="1" d="M250 200 H452"/>
+<path class="pl-arrow in t3" d="M460 200 L450 195.5 L450 204.5 Z"/>
+<text class="pl-note in t3" x="355" y="224" text-anchor="middle">polish.sh, 20 changes</text>
+<path class="pl-edge draw t3" pathLength="1" d="M670 196 H800"/>
+<path class="pl-edge draw t3" pathLength="1" d="M670 204 H800"/>
+<text class="pl-note in t3" x="735" y="226" text-anchor="middle">same sequences,</text>
+<text class="pl-note in t3" x="735" y="242" text-anchor="middle">contigs renamed</text>
+<rect class="pl-release in t4" x="795" y="155" width="220" height="90" rx="3"/>
+<g class="in t3">
+<rect class="pl-box" x="150" y="14" width="410" height="108" rx="2"/>
+<text class="pl-label" x="168" y="38">ctg1:4,700, one of the 20 changes</text>
+<text class="pl-label" x="168" y="74">draft</text>
+<text class="pl-label" x="168" y="102">polished</text>
+<rect class="pl-col" x="390.5" y="54" width="16" height="56" rx="1"/>
+<text class="pl-seq" y="74"><tspan x="262 273 284 295 306 317 328 339 350 361 372 383">ATCCCCAATCGC</tspan><tspan class="hit" x="394">T</tspan><tspan x="405 416 427 438 449 460 471 482 493 504 515 526">GGACTACGGGAG</tspan></text>
+<text class="pl-seq" y="102"><tspan x="262 273 284 295 306 317 328 339 350 361 372 383">ATCCCCAATCGC</tspan><tspan class="hit" x="394">G</tspan><tspan x="405 416 427 438 449 460 471 482 493 504 515 526">GGACTACGGGAG</tspan></text>
+</g>
+<path class="pl-edge draw t3" pathLength="1" d="M355 122 V196"/>
+<circle class="pl-dot in t3" cx="355" cy="200" r="3"/>
+<path class="pl-old draw t5" pathLength="1" d="M44 326 C44 284 95 284 95 240"/><g class="in t5"><circle class="pl-dot-old" cx="44" cy="330" r="3.5"/><text class="pl-name" x="40" y="356">genes.gff3</text></g>
+<path class="pl-old draw t5" pathLength="1" d="M154 326 C154 284 150 284 150 240"/><g class="in t5"><circle class="pl-dot-old" cx="154" cy="330" r="3.5"/><text class="pl-name" x="150" y="356">quast_report.tsv</text></g>
+<path class="pl-bad draw t6" pathLength="1" d="M324 326 C324 284 210 284 210 240"/><g class="in t6"><circle class="pl-dot-bad" cx="324" cy="330" r="3.5"/><text class="pl-name" x="320" y="356">calls.vcf</text></g>
+<text class="pl-note-bad in t6" x="320" y="374">REF alleles rule out the release</text>
+<path class="pl-edge draw t4" pathLength="1" d="M470 254 V262 H1006 V254"/>
+<path class="pl-edge draw t4" pathLength="1" d="M738 262 V274"/>
+<path class="pl-ok draw t6" pathLength="1" d="M564 326 C564 302 738 302 738 274"/><g class="in t6"><circle class="pl-dot" cx="564" cy="330" r="3.5"/><text class="pl-name" x="560" y="356">aligned.sam</text></g>
+<path class="pl-ok draw t6" pathLength="1" d="M694 326 C694 302 738 302 738 274"/><g class="in t6"><circle class="pl-dot" cx="694" cy="330" r="3.5"/><text class="pl-name" x="690" y="356">proteins.faa</text></g>
+<path class="pl-ok draw t6" pathLength="1" d="M824 326 C824 302 738 302 738 274"/><g class="in t6"><circle class="pl-dot" cx="824" cy="330" r="3.5"/><text class="pl-name" x="820" y="356">short_summary.busco.txt</text></g>
+<g class="in t6"><circle cx="1054" cy="330" r="3.5" fill="none" stroke="#cfe2ef"/><text class="pl-name" x="1050" y="356">illumina.fastq.gz</text><text class="pl-note" x="1050" y="374">not tied to a version</text></g>
+<g class="in t7">
+<text class="pl-label" x="884" y="34">Result</text>
+<text class="pl-big" x="880" y="86">FAIL</text>
+<text class="pl-note" x="884" y="110">Variant calls were made from the draft,</text>
+<text class="pl-note" x="884" y="127">not from the release.</text>
+</g>
+</svg>
+<!--/PLATE-->
+        </div>
+        <figcaption><b>Figure.</b> A small genome project as AssemblyTrace sees it: a draft, its polished version and
+          a copy with renamed contigs, declared as the release. Each version is identified by its GA4GH seqcol digest,
+          shown shortened. Lines join each file to the version its content fits:
+          <span class="key key-ok">the release</span>, <span class="key key-old">an older version, to review</span>,
+          <span class="key key-bad">ruled out by the release</span>. The data are the example project that comes
+          with the source code.</figcaption>
+      </figure>
+    </div>
   </div>
 </header>
 
-<main id="main" class="wrap">
-  <section class="privacy" aria-labelledby="privacy-h">
-    <h2 id="privacy-h">Your files stay on your computer</h2>
-    <p>Everything runs inside this browser tab. The files you choose are read by Python running in WebAssembly
-      (Pyodide) and are never uploaded or sent anywhere; closing the tab discards them. The page downloads only
-      the Python runtime from the jsDelivr CDN and AssemblyTrace itself from this site. There are no trackers,
-      no analytics and no cookies.</p>
-    <p class="note">When you choose a folder, your browser may ask whether to &ldquo;upload&rdquo; its files.
-      That only lets this page read them; nothing leaves your computer.</p>
-  </section>
+<main id="main">
+  <div class="wrap">
+    <div id="engine" class="engine" data-state="loading" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="engine-text">Starting the Python runtime.</span>
+    </div>
 
-  <div id="engine" class="engine" data-state="loading" role="status" aria-live="polite">
-    <span class="spinner" aria-hidden="true"></span>
-    <span id="engine-text">Starting the Python runtime.</span>
+    <section class="tool" id="audit" aria-labelledby="audit-h">
+      <div class="tool-head">
+        <h2 id="audit-h">Audit a project</h2>
+        <p>Choose the folder of a genome project, or several of its files. AssemblyTrace finds the assembly versions
+          (FASTA files), compares them, and checks every other file (GFF3 or GTF annotations, proteins, SAM or BAM
+          alignments, VCF, QUAST and BUSCO reports, workflow scripts) against them.</p>
+        <p>This is the same as running <code>assemblytrace scan PROJECT --out-dir AUDIT</code>.</p>
+      </div>
+      <div class="tool-body">
+        <div class="pickers">
+          <div class="drop" id="folder-picker">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3.5 8.5v13a1.5 1.5 0 0 0 1.5 1.5h18a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 23 10H13l-2.5-3H5a1.5 1.5 0 0 0-1.5 1.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <label for="folder">A project folder</label>
+            <span class="hint">Click to choose a folder.</span>
+            <span class="chosen" id="folder-chosen"></span>
+            <input id="folder" type="file" webkitdirectory multiple>
+          </div>
+          <div class="drop" id="files-picker">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8 3.5h8.5l5 5v14A1.5 1.5 0 0 1 20 24H8a1.5 1.5 0 0 1-1.5-1.5v-17A1.5 1.5 0 0 1 8 3.5zM16.5 3.5v5h5M10 14h8M10 18h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <label for="files">Or individual files</label>
+            <span class="hint">Click to choose files, or drop them here.</span>
+            <span class="chosen" id="files-chosen"></span>
+            <input id="files" type="file" multiple>
+          </div>
+        </div>
+        <p id="selection" class="selection" aria-live="polite">No files chosen.</p>
+        <p class="aside-note">When you choose a folder, your browser may ask whether to &ldquo;upload&rdquo; its
+          files. That only lets this page read them; nothing leaves your computer.</p>
+        <div class="actions">
+          <button id="run-audit" type="button" class="primary" disabled>Run the audit</button>
+          <button id="run-example" type="button" disabled>Try the example project</button>
+        </div>
+      </div>
+      <div class="tool-out">
+        <div id="audit-progress" class="progress" role="status" aria-live="polite" hidden></div>
+        <div id="audit-result" class="result" tabindex="-1" hidden></div>
+      </div>
+    </section>
+
+    <section class="tool" id="compare" aria-labelledby="compare-h">
+      <div class="tool-head">
+        <h2 id="compare-h">Compare two assembly versions</h2>
+        <p>Choose two FASTA files of the same assembly, such as a draft and its polished copy. AssemblyTrace lists
+          every difference (single-base changes, insertions, deletions and larger replacements) without an external
+          aligner.</p>
+        <p>This is the same as running <code>assemblytrace diff A B</code>.</p>
+      </div>
+      <div class="tool-body">
+        <div class="pickers">
+          <div class="drop">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 9h20M4 14h13M4 19h20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <label for="fasta-a">Earlier version</label>
+            <span class="hint">FASTA, may be gzipped. Click to choose, or drop it here.</span>
+            <span class="chosen" id="fasta-a-chosen"></span>
+            <input id="fasta-a" type="file">
+          </div>
+          <div class="drop">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 9h20M4 14h9M15 14h2M19 14h5M4 19h20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <label for="fasta-b">Later version</label>
+            <span class="hint">FASTA, may be gzipped. Click to choose, or drop it here.</span>
+            <span class="chosen" id="fasta-b-chosen"></span>
+            <input id="fasta-b" type="file">
+          </div>
+        </div>
+        <div class="actions">
+          <button id="run-diff" type="button" class="primary" disabled>Compare</button>
+          <button id="run-diff-example" type="button" disabled>Compare the example pair</button>
+        </div>
+      </div>
+      <div class="tool-out">
+        <div id="diff-progress" class="progress" role="status" aria-live="polite" hidden></div>
+        <div id="diff-result" class="result" tabindex="-1" hidden></div>
+      </div>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">Good to know</h2>
+      <dl class="notes-grid">
+        <div>
+          <dt>Your files stay on your computer</dt>
+          <dd>Everything runs inside this browser tab. The files you choose are read by Python running in
+            WebAssembly (Pyodide) and are never uploaded or sent anywhere. The page downloads only the Python runtime
+            from the jsDelivr CDN and AssemblyTrace itself from this site. There are no trackers, no analytics and no
+            cookies. Results stay in memory until you download them or close the tab.</dd>
+        </div>
+        <div>
+          <dt>Memory</dt>
+          <dd>The analysis runs in the memory of this tab, which WebAssembly limits to a few gigabytes. Bacterial,
+            fungal and other small or medium genome projects work well. Large genomes (hundreds of megabases or more)
+            and big alignment files can be slow or run out of memory; use the command-line tool for those.</dd>
+        </div>
+        <div>
+          <dt>Speed</dt>
+          <dd>Python in the browser runs several times slower than on the command line and uses one processor core.
+            The first visit also downloads about 20 MB, which the browser keeps for later visits.</dd>
+        </div>
+        <div>
+          <dt>The same tool</dt>
+          <dd>The page runs the AssemblyTrace package unchanged; its version is shown at the bottom of the page. BAM
+            and CRAM files load pysam as well (about 7 MB). The report preview runs without scripts or external
+            content; the downloaded report.html is the full file.</dd>
+        </div>
+      </dl>
+    </section>
   </div>
-
-  <section class="card" id="audit" aria-labelledby="audit-h">
-    <h2 id="audit-h">Audit a project</h2>
-    <p>Choose the folder of a genome project, or several of its files. AssemblyTrace finds the assembly versions
-      (FASTA files), compares them, and checks every other file (GFF3 or GTF annotations, proteins, SAM or BAM
-      alignments, VCF, QUAST and BUSCO reports, workflow scripts) against them. This is the same as running
-      <code>assemblytrace scan PROJECT --out-dir AUDIT</code>.</p>
-    <div class="pickers">
-      <div class="picker" id="folder-picker">
-        <label for="folder">A project folder</label>
-        <input id="folder" type="file" webkitdirectory multiple>
-      </div>
-      <div class="picker">
-        <label for="files">Or individual files</label>
-        <input id="files" type="file" multiple>
-      </div>
-    </div>
-    <p id="selection" class="selection" aria-live="polite">No files chosen.</p>
-    <div class="actions">
-      <button id="run-audit" type="button" class="primary" disabled>Run the audit</button>
-      <button id="run-example" type="button" disabled>Try the example project</button>
-    </div>
-    <div id="audit-progress" class="progress" role="status" aria-live="polite" hidden></div>
-    <div id="audit-result" class="result" tabindex="-1" hidden></div>
-  </section>
-
-  <section class="card" id="compare" aria-labelledby="compare-h">
-    <h2 id="compare-h">Compare two assembly versions</h2>
-    <p>Choose two FASTA files of the same assembly, such as a draft and its polished copy. AssemblyTrace lists
-      every difference (single-base changes, insertions, deletions and larger replacements) without an external
-      aligner. This is the same as running <code>assemblytrace diff A B</code>.</p>
-    <div class="pickers">
-      <div class="picker">
-        <label for="fasta-a">Earlier version (FASTA, may be gzipped)</label>
-        <input id="fasta-a" type="file">
-      </div>
-      <div class="picker">
-        <label for="fasta-b">Later version (FASTA, may be gzipped)</label>
-        <input id="fasta-b" type="file">
-      </div>
-    </div>
-    <div class="actions">
-      <button id="run-diff" type="button" class="primary" disabled>Compare</button>
-      <button id="run-diff-example" type="button" disabled>Compare the example pair</button>
-    </div>
-    <div id="diff-progress" class="progress" role="status" aria-live="polite" hidden></div>
-    <div id="diff-result" class="result" tabindex="-1" hidden></div>
-  </section>
-
-  <section class="card" id="limits" aria-labelledby="limits-h">
-    <h2 id="limits-h">Good to know</h2>
-    <ul class="plain">
-      <li><strong>Memory.</strong> The analysis runs in the memory of this tab, which WebAssembly limits to a few
-        gigabytes. Bacterial, fungal and other small or medium genome projects work well. Large genomes (hundreds
-        of megabases or more) and big alignment files can be slow or run out of memory; use the command-line tool
-        for those.</li>
-      <li><strong>Speed.</strong> Python in the browser runs several times slower than on the command line and
-        uses one processor core. The first visit also downloads about 20 MB, which the browser keeps for later
-        visits.</li>
-      <li><strong>Same tool.</strong> The page runs the AssemblyTrace package unchanged; its version is shown at the
-        bottom of the page. BAM and CRAM files load pysam as well (about 7 MB).</li>
-      <li><strong>Nothing is stored.</strong> Results stay in memory until you download them or close the tab.
-        The report preview runs without scripts or external content; the downloaded report.html is the full
-        file.</li>
-    </ul>
-  </section>
 </main>
 
-<footer class="site">
+<footer class="field" id="cite">
   <div class="wrap">
-    <p>AssemblyTrace <span id="version">(loading)</span> by Maciej Kochanowski, released under the
-      <a href="https://github.com/maciejkochanowski/AssemblyTrace/blob/main/LICENSE">MIT licence</a>.</p>
-    <ul class="links">
-      <li><a href="guide/">User guide</a></li>
-      <li><a href="https://github.com/maciejkochanowski/AssemblyTrace">Source code and command-line tool on GitHub</a></li>
-      <li>Archived on Zenodo, all versions: <a href="https://doi.org/10.5281/zenodo.24668118">doi:10.5281/zenodo.24668118</a></li>
-      <li>Install the command-line tool: <code>pip install assemblytrace</code></li>
-    </ul>
-    <p id="runtime" class="muted"></p>
+    <div class="foot">
+      <div>
+        <h2>How to cite</h2>
+        <p><cite>Kochanowski, M., &amp; D&#261;browska, J. AssemblyTrace [software]. Zenodo.</cite>
+          <a href="https://doi.org/10.5281/zenodo.24668118">doi:10.5281/zenodo.24668118</a></p>
+        <p>This DOI covers all versions; the Zenodo page gives the DOI of each release.</p>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="guide/">User guide</a></li>
+          <li><a href="https://github.com/maciejkochanowski/AssemblyTrace">Source code and command-line tool on GitHub</a></li>
+          <li><a href="https://pypi.org/project/assemblytrace/">Python package</a>: <code>pip install assemblytrace</code></li>
+          <li><a href="https://bio.tools/assemblytrace">Entry in bio.tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Acknowledgement</h2>
+        <p>AssemblyTrace is in part an outcome of genome assembly work on Anisakidae carried out in the research
+          action MINIATURA 6 of the National Science Centre, Poland (2022/06/X/NZ6/00427), at the National Veterinary
+          Research Institute, Pu&#322;awy, Poland.</p>
+      </div>
+    </div>
+    <div class="colophon">
+      <p>AssemblyTrace <span id="version">(loading)</span> by Maciej Kochanowski and Joanna D&#261;browska, National
+        Veterinary Research Institute, Pu&#322;awy, Poland. Released under the
+        <a href="https://github.com/maciejkochanowski/AssemblyTrace/blob/main/LICENSE">MIT licence</a>. Typefaces:
+        Newsreader and IBM Plex, under the SIL Open Font License.</p>
+      <p id="runtime"></p>
+    </div>
   </div>
 </footer>
 </body>

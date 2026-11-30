@@ -10,7 +10,7 @@ readme = "README.md"
 dependencies = ["biopython>=1.81,<2", "pysam>=0.22; platform_system != 'Windows'"]
 requires-python = ">=3.10"
 license = "MIT"
-authors = [{name = "Maciej Kochanowski", email = "maciej.kochanowski@piwet.pulawy.pl"}]
+authors = [{name = "Maciej Kochanowski", email = "maciej.kochanowski@piwet.pulawy.pl"}, {name = "Joanna Dąbrowska"}]
 keywords = ["bioinformatics", "genome assembly", "provenance", "refget", "seqcol", "RO-Crate", "PROV", "FASTA", "GFF3", "annotation lift"]
 classifiers = [
   "Programming Language :: Python :: 3",
