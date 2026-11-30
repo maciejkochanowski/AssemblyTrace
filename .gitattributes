@@ -1,0 +1,11 @@
+# Byte-pinned fixtures must be identical after checkout on every platform.
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.pdf -text
+*.docx -text
+*.gz -text
+*.bam -text
+*.bcf -text
+*.cram -text
+*.bai -text

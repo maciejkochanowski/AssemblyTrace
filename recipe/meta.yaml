@@ -1,0 +1,60 @@
+{% set name = "assemblytrace" %}
+{% set version = "1.0.1" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  # Build the versioned checkout locally; no unpublished PyPI URL is asserted.
+  path: ../
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  entry_points:
+    - assemblytrace = assemblytrace.cli:cli_entry
+  run_exports:
+    - {{ pin_subpackage(name, max_pin="x") }}
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=68
+  run:
+    - python >=3.10
+    - biopython >=1.81,<2
+    - pysam >=0.22
+
+test:
+  imports:
+    - assemblytrace
+    - assemblytrace.seqcol
+    - assemblytrace.project
+  commands:
+    - assemblytrace --version
+    - assemblytrace --help
+
+about:
+  home: https://github.com/maciejkochanowski/AssemblyTrace
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Assess genome project files against candidate assembly versions
+  description: |
+    AssemblyTrace finds the assembly versions in a project directory
+    (GA4GH refget seqcol digests), computes reconstructable sequence
+    differences without an external aligner, and assesses reference-bound
+    evidence in alignments, variant calls, annotations, proteins and quality
+    reports. It distinguishes version resolution from content-class
+    resolution, transfers annotations, and writes PROV-JSON, an RO-Crate and
+    a lockfile with explicit verification coverage. Raw reads are not
+    attributed to an assembly version.
+  doc_url: https://github.com/maciejkochanowski/AssemblyTrace#readme
+  dev_url: https://github.com/maciejkochanowski/AssemblyTrace
+
+extra:
+  recipe-maintainers:
+    - maciejkochanowski

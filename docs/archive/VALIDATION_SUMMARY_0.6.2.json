@@ -1,0 +1,98 @@
+{
+  "software": "AssemblyTrace",
+  "version": "0.6.2",
+  "date": "2026-10-14",
+  "python": "3.12.14",
+  "source_tests": {
+    "passed": 147,
+    "failed": 0,
+    "skipped": 0
+  },
+  "installed_wheel_tests": {
+    "passed": 147,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sdist_tests": {
+    "passed": 143,
+    "failed": 0,
+    "skipped": 4,
+    "skip_reason": "Optional Medaka inputs not redistributed"
+  },
+  "clean_installations": [
+    "minimal wheel",
+    "wheel with validation dependencies",
+    "source distribution"
+  ],
+  "real_reads": {
+    "samples": [
+      {
+        "sample": "lari",
+        "variants": 16,
+        "types": {
+          "SNV": 13,
+          "INS": 2,
+          "DEL": 1
+        },
+        "formats_agree": true,
+        "cram_cli_agrees": true,
+        "seconds": {
+          "sam": 3.712,
+          "bam": 18.694,
+          "cram": 15.728,
+          "native_bam": 35.887
+        },
+        "independent_comparisons": 32,
+        "independent_agreements": 32
+      },
+      {
+        "sample": "jejuni",
+        "variants": 4,
+        "types": {
+          "INS": 1,
+          "SNV": 3
+        },
+        "formats_agree": true,
+        "cram_cli_agrees": true,
+        "seconds": {
+          "sam": 4.224,
+          "bam": 19.431,
+          "cram": 15.174,
+          "native_bam": 34.447
+        },
+        "independent_comparisons": 8,
+        "independent_agreements": 8
+      }
+    ],
+    "all_independent_counts_agree": true,
+    "comparison_unit": "one curated event by technology; not independent biological replicates",
+    "limitations": "Deterministic prefixes of four public runs; two isolates, 20 curated events. Shared mapping and htslib decoding in independent counter. No genome-wide sensitivity, genotype truth or general accuracy estimate. No fresh polishing performed."
+  },
+  "ecoli": {
+    "status": "partially_evaluated",
+    "matched": 4294,
+    "mismatched": 0,
+    "not_evaluable": 24,
+    "not_evaluable_reasons": {
+      "missing_protein_id": 18,
+      "unmatched_faa_id": 0,
+      "translation_exception_or_pseudogene": 6
+    },
+    "unmatched_faa_ids": []
+  },
+  "yeast": {
+    "status": "partially_evaluated",
+    "matched": 5974,
+    "mismatched": 0,
+    "not_evaluable": 53,
+    "not_evaluable_reasons": {
+      "missing_protein_id": 6,
+      "unmatched_faa_id": 0,
+      "translation_exception_or_pseudogene": 47
+    },
+    "unmatched_faa_ids": []
+  },
+  "human_usability": "excluded_by_user_not_performed",
+  "published_release": false,
+  "scope": "Local engineering validation; no biological sensitivity estimate; not a 1.0.0 release"
+}

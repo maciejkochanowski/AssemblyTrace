@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the archived software release DOI when available."
+title: "AssemblyTrace"
+type: software
+authors:
+  - family-names: Kochanowski
+    given-names: Maciej
+    orcid: https://orcid.org/0000-0002-9982-3028
+    affiliation: "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, 57 Partyzantów Avenue, 24-100 Puławy, Poland"
+version: 1.0.1
+date-released: 2026-11-30
+license: MIT
+repository-code: https://github.com/maciejkochanowski/AssemblyTrace
+keywords:
+  - genome assembly
+  - provenance
+  - refget sequence collections
+  - RO-Crate
+  - polishing

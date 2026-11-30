@@ -1,0 +1,13 @@
+include README.md LICENSE CITATION.cff CHANGELOG.md
+recursive-include docs *.md *.tsv *.json
+recursive-include examples *.fa *.fasta *.gff3 *.faa *.sam *.paf *.txt *.tsv *.json *.md
+recursive-include tests *.py
+include validation/*.py
+recursive-include validation/final_euk_20261014/scripts *.py
+include validation/continuation_prefix_sha256.json
+recursive-include validation/data *.sam
+recursive-include validation/published_truth *.tsv
+recursive-include validation/external_20261008/fixtures *.json *.sam.gz *.gff3 *.fasta *.faa
+include validation/results_v050/whole_genome_alignment.paf
+include validation/results_v050/whole_genome_bouras_summary.json
+include validation/external/README.md

@@ -1,0 +1,16 @@
+ATCC_10708_Salmonella_enterica__chromosome	4752118	0	4752118	+	ATCC_10708_Salmonella_enterica__chromosome	4752116	0	4752116	4752116	4752118	60	cs:Z::665819+c:2050734+t:2035563
+ATCC_10708_Salmonella_enterica__plasmid	49586	0	49586	+	ATCC_10708_Salmonella_enterica__plasmid	49585	0	49585	49585	49586	60	cs:Z::12167+c:37418
+ATCC_14035_Vibrio_cholerae__chromosome_1	3027548	0	3027548	+	ATCC_14035_Vibrio_cholerae__chromosome_1	3027547	0	3027547	3027546	3027548	60	cs:Z::1469628*tc:5523+a:1552395
+ATCC_14035_Vibrio_cholerae__chromosome_2	1114826	0	1114826	+	ATCC_14035_Vibrio_cholerae__chromosome_2	1114826	0	1114826	1114826	1114826	60	cs:Z::1114826
+ATCC_17802_Vibrio_parahaemolyticus__chromosome_1	3281443	0	3281443	+	ATCC_17802_Vibrio_parahaemolyticus__chromosome_1	3281442	0	3281442	3281442	3281443	60	cs:Z::970407+a:2311035
+ATCC_17802_Vibrio_parahaemolyticus__chromosome_2	1865648	0	1865648	+	ATCC_17802_Vibrio_parahaemolyticus__chromosome_2	1865647	0	1865647	1865647	1865648	60	cs:Z::960711+a:904936
+ATCC_19119_Listeria_ivanovii__chromosome	2919549	0	2919549	+	ATCC_19119_Listeria_ivanovii__chromosome	2919544	0	2919544	2919544	2919549	60	cs:Z::808092+t:319893+t:1543915+aaa:247644
+ATCC_25922_Escherichia_coli__chromosome	5132220	0	5132220	+	ATCC_25922_Escherichia_coli__chromosome	5132219	0	5132219	5132219	5132220	60	cs:Z::864448+g:4267771
+ATCC_25922_Escherichia_coli__plasmid_1	48488	0	48488	+	ATCC_25922_Escherichia_coli__plasmid_1	48488	0	48488	48488	48488	60	cs:Z::48488
+ATCC_25922_Escherichia_coli__plasmid_2	24185	0	24185	+	ATCC_25922_Escherichia_coli__plasmid_2	24185	0	24185	24185	24185	60	cs:Z::24185
+ATCC_25922_Escherichia_coli__plasmid_3	3173	0	3173	+	ATCC_25922_Escherichia_coli__plasmid_3	3173	0	3173	3173	3173	60	cs:Z::3173
+ATCC_25922_Escherichia_coli__plasmid_4	1919	0	1919	+	ATCC_25922_Escherichia_coli__plasmid_4	1919	0	1919	1919	1919	60	cs:Z::1919
+ATCC_33560_Campylobacter_jejuni__chromosome	1768448	0	1768448	+	ATCC_33560_Campylobacter_jejuni__chromosome	1768446	0	1768446	1768443	1768448	60	cs:Z::148697+tt:1345073*ag:82479*tc:187898*ag:4296
+ATCC_35221_Campylobacter_lari__chromosome	1513368	0	1513368	+	ATCC_35221_Campylobacter_lari__chromosome	1513365	0	1513365	1513351	1513369	60	cs:Z::284349*tc:201055*ag:2*tc:6579+t:29102*ag:6275*ag:20816+ttt:20366*ag:125139*ag:62217*tc:115453*tc:18352*ag:35257*ag:120816*tc:6480-t:307430*tc:153663
+ATCC_35897_Listeria_welshimeri__chromosome	2814137	0	2814137	+	ATCC_35897_Listeria_welshimeri__chromosome	2814136	0	2814136	2814136	2814137	60	cs:Z::918472+t:1895664
+ATCC_BAA-679_Listeria_monocytogenes__chromosome	2944530	0	2944530	+	ATCC_BAA-679_Listeria_monocytogenes__chromosome	2944530	0	2944530	2944530	2944530	60	cs:Z::2944530

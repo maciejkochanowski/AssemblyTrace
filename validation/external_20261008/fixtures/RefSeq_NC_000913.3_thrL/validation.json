@@ -1,0 +1,68 @@
+{
+  "original": {
+    "errors": 0,
+    "issue_codes": [],
+    "proteins": {
+      "status": "evaluated",
+      "matched": 1,
+      "mismatched": 0,
+      "not_evaluable": 0,
+      "unmatched_faa_ids": []
+    }
+  },
+  "missing_parent": {
+    "errors": 1,
+    "issue_codes": [
+      "MISSING_PARENT"
+    ],
+    "proteins": {
+      "status": "evaluated",
+      "matched": 1,
+      "mismatched": 0,
+      "not_evaluable": 0,
+      "unmatched_faa_ids": []
+    }
+  },
+  "unknown_contig": {
+    "errors": 2,
+    "issue_codes": [
+      "UNKNOWN_CONTIG",
+      "PARENT_CONTIG_MISMATCH"
+    ],
+    "proteins": {
+      "status": "evaluated",
+      "matched": 0,
+      "mismatched": 0,
+      "not_evaluable": 1,
+      "unmatched_faa_ids": []
+    }
+  },
+  "out_of_bounds": {
+    "errors": 2,
+    "issue_codes": [
+      "INVALID_COORDINATES",
+      "CHILD_OUTSIDE_PARENT"
+    ],
+    "proteins": {
+      "status": "evaluated",
+      "matched": 0,
+      "mismatched": 0,
+      "not_evaluable": 1,
+      "unmatched_faa_ids": []
+    }
+  },
+  "strand_mismatch": {
+    "errors": 2,
+    "issue_codes": [
+      "PARENT_STRAND_MISMATCH",
+      "PROTEIN_SEQUENCE_MISMATCH"
+    ],
+    "proteins": {
+      "status": "evaluated",
+      "matched": 0,
+      "mismatched": 1,
+      "not_evaluable": 0,
+      "unmatched_faa_ids": []
+    }
+  }
+}

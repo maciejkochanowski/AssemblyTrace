@@ -1,0 +1,33 @@
+{
+  "run_date": "2026-10-08",
+  "execution_environment": "Authorized Windows 11 remote device, Python 3.14.2, Biopython PairwiseAligner; downloads from GitHub public repository",
+  "reference_study": "Bouras et al., Microbial Genomics 2024, doi:10.1099/mgen.0.001254",
+  "source_repository": "https://github.com/gbouras13/depth_vs_polishing_analysis",
+  "source_subdirectories": ["ont_assemblies", "reference_assemblies"],
+  "method": "Independent genome-wide anchor-guided discovery with bounded local Biopython global alignment; validation against published author .errors files",
+  "n_full_genomes": 9,
+  "n_contigs": 16,
+  "total_ont_bases": 31261168,
+  "author_truth_events": 32,
+  "discovered_events": 32,
+  "matched_events": 32,
+  "false_negatives": 0,
+  "false_positives": 0,
+  "changed_bases": 37,
+  "max_abs_position_delta_bp": 0,
+  "unresolved_regions": 0,
+  "event_types_ont_to_curated": {"SNV":17,"INS":14,"DEL":1},
+  "genomes": [
+    {"sample":"ATCC_10708_Salmonella_enterica","contigs":2,"bases":4801701,"events":3,"changed_bases":3,"types":{"INS":3},"sha256_ont_gzip":"286702b27cd2408b801edd7f5bdaa31e332948cae58334a34809ee0821e34ac7","sha256_curated_gzip":"95d05e3240702ba0728dab04504086fb2a2d6fa472d91dd98b85bd8cc63a23cf"},
+    {"sample":"ATCC_14035_Vibrio_cholerae","contigs":2,"bases":4142373,"events":2,"changed_bases":2,"types":{"SNV":1,"INS":1},"sha256_ont_gzip":"2e5183da6a017552121674e22d658709eb4332ebd4d2050433d089321d66a405","sha256_curated_gzip":"33925f2c9bc2781e7327aa2eb568aa20e8d8c7e76752dceb96d8a3277507877a"},
+    {"sample":"ATCC_17802_Vibrio_parahaemolyticus","contigs":2,"bases":5147089,"events":2,"changed_bases":2,"types":{"INS":2},"sha256_ont_gzip":"25145fee98661446c8fc0280f9913acc5bca84ec01976ac0d9c198f682a978ca","sha256_curated_gzip":"dcc9a6f0002c653dad8ab0a75ae1a64477375b94a1e88e34e5bdf6f8c3b3efa0"},
+    {"sample":"ATCC_19119_Listeria_ivanovii","contigs":1,"bases":2919544,"events":3,"changed_bases":5,"types":{"INS":3},"sha256_ont_gzip":"a2c7a5b787b586450374f2a5604cf83a1e5c44636a9267105773ebc3519ff480","sha256_curated_gzip":"0c9dd18865ea39d246e2310618feaf06d0dfdfd65c9e61359b9fa09038561a73"},
+    {"sample":"ATCC_25922_Escherichia_coli","contigs":5,"bases":5209984,"events":1,"changed_bases":1,"types":{"INS":1},"sha256_ont_gzip":"9a93504e81e7eca402ead988c3965c53e3841e6f071618022e95665f32191756","sha256_curated_gzip":"13d68682f0d1785b49561719125afbacf9b56474868de63b3371fda3352a70f2"},
+    {"sample":"ATCC_33560_Campylobacter_jejuni","contigs":1,"bases":1768446,"events":4,"changed_bases":5,"types":{"SNV":3,"INS":1},"sha256_ont_gzip":"24d45d0e8bb969d9d3ea9f389f6b5a980e6ab82fa586599ac892e11475aed699","sha256_curated_gzip":"8021ccfd80517128cf0ca20f2a6613a56edb7c3cc5f0abccde4723e6f47c6050"},
+    {"sample":"ATCC_35221_Campylobacter_lari","contigs":1,"bases":1513365,"events":16,"changed_bases":18,"types":{"SNV":13,"INS":2,"DEL":1},"sha256_ont_gzip":"361ba72d0dde6863cd152851404d5aaa0b753c1a4b21b549b91d5c8256affd9f","sha256_curated_gzip":"76d23d8a563d53106c9334ad8e73c8f17931a6720dd641ee3510f49e390df331"},
+    {"sample":"ATCC_35897_Listeria_welshimeri","contigs":1,"bases":2814136,"events":1,"changed_bases":1,"types":{"INS":1},"sha256_ont_gzip":"f2877342de4152287dc567b0e7c4b40847c93686efa38fc73fb1bcbd773e8ad4","sha256_curated_gzip":"7de29b15b717793f8420c5ebc5f2ebc93ca06754481dfa2a3ac6a9a80debff47"},
+    {"sample":"ATCC_BAA-679_Listeria_monocytogenes","contigs":1,"bases":2944530,"events":0,"changed_bases":0,"types":{},"sha256_ont_gzip":"78de83973cbcdc81c273daf9fb74d78f2a5157beaab2e4d2aae80f51fb82aa1a","sha256_curated_gzip":"d1e291cdbc9c27a3e7b450fc31eb8408f87c30f27ba69936daddf40051f9beea"}
+  ],
+  "interpretation": "Whole-genome comparison was independent of author-selected windows, and recovered all published differences. This benchmark tests an independent anchor-guided discovery pipeline and corroborates the curated truth; it is NOT by itself an end-to-end sensitivity estimate for AssemblyTrace or for a specific polishing tool.",
+  "execution_status": "executed on authorized remote device; results checked against source .errors files"
+}

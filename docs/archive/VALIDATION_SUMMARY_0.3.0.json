@@ -1,0 +1,52 @@
+{
+  "software": "AssemblyTrace",
+  "version": "0.3.0",
+  "date": "2026-10-07",
+  "python": "3.13.5",
+  "tests": {
+    "passed": 36,
+    "failed": 0,
+    "statement_coverage_pct": 82
+  },
+  "real_assembly": {
+    "sha256": "7145b85080ab6d5895d2ef4405b0ec8032d3677d3816c24a9283bef622df3ae4",
+    "contigs": 5911,
+    "total_bp": 140110440,
+    "n50_bp": 44049,
+    "independent_awk_sort_verification": true,
+    "busco_evidence": "compatible_only",
+    "busco_checked_metrics": [
+      {
+        "field": "contigs",
+        "reported": 5911,
+        "calculated": 5911
+      },
+      {
+        "field": "total_bp",
+        "reported": 140110440,
+        "calculated": 140110440
+      }
+    ],
+    "historical_busco_provenance_verified": false
+  },
+  "metamorphic_real_scale": {
+    "renamed_headers": 5911,
+    "sequence_equivalent": true,
+    "byte_identical": false,
+    "unique_contig_mappings": 5911,
+    "ambiguous_groups": 0
+  },
+  "single_run_performance": {
+    "release_wall_s": 2.28,
+    "release_peak_kb": 96172,
+    "identity_wall_s": 7.72,
+    "identity_peak_kb": 108204
+  },
+  "unvalidated": [
+    "real before/after polishing SNV/indel truth set",
+    "real ONT and Illumina alignment-based support",
+    "BAM/CRAM optional pysam path",
+    "external independent datasets",
+    "JOSS eligibility and peer review"
+  ]
+}

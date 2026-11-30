@@ -1,0 +1,4 @@
+# Synthetic illustration only, not a genuine BUSCO execution.
+Assembly Statistics:
+	2	Number of contigs
+	15	Total length

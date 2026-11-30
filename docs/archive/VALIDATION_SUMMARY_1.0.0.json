@@ -1,0 +1,54 @@
+{
+  "software": "AssemblyTrace",
+  "record_type": "acceptance_reference",
+  "date": "2026-10-15",
+  "authoritative_installed_results": "accompanying acceptance.json and environment matrix with wheel SHA256",
+  "unit": "artifact relationship or event-by-technology comparison, not biological replicate",
+  "required_reproduced_outcomes": {
+    "pseudoterranova_first_pair_shared": 5934,
+    "pseudoterranova_later_pair": {
+      "shared": 5901,
+      "earlier_only": 33,
+      "later_only": 10
+    },
+    "project_gff_rows": 798749,
+    "project_cds_matched": 36638,
+    "whole_genome": {
+      "pairs": 9,
+      "contigs": 16,
+      "events": 32,
+      "changed_bases": 37
+    },
+    "read_counts": {
+      "isolates": 2,
+      "events": 20,
+      "technologies": 2,
+      "comparisons": 40,
+      "agreements": 40
+    },
+    "ecoli_cds": {
+      "matched": 4294,
+      "mismatched": 0,
+      "not_evaluable": 24,
+      "total": 4318
+    },
+    "yeast_cds": {
+      "matched": 5974,
+      "mismatched": 0,
+      "not_evaluable": 53,
+      "total": 6027
+    },
+    "ecoli_controls": {
+      "annotation": 7,
+      "release": 6
+    },
+    "yeast_phase_boundaries": 359
+  },
+  "scope_limits": [
+    "no authenticated input binding",
+    "no genotype truth or population sensitivity estimate",
+    "project complete FAA and standalone QUAST unavailable",
+    "native macOS and Windows untested"
+  ],
+  "historical_results": "archive/VALIDATION_SUMMARY_0.6.2.json"
+}

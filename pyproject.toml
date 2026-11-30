@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assemblytrace"
+version = "1.0.1"
+description = "Assembly-version compatibility, seqcol identity, reconstructable differences, annotation transfer, PROV and RO-Crate exports"
+readme = "README.md"
+dependencies = ["biopython>=1.81,<2", "pysam>=0.22; platform_system != 'Windows'"]
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Maciej Kochanowski", email = "maciej.kochanowski@piwet.pulawy.pl"}]
+keywords = ["bioinformatics", "genome assembly", "provenance", "refget", "seqcol", "RO-Crate", "PROV", "FASTA", "GFF3", "annotation lift"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/maciejkochanowski/AssemblyTrace"
+Issues = "https://github.com/maciejkochanowski/AssemblyTrace/issues"
+
+[project.optional-dependencies]
+bam = ["pysam>=0.22"]
+validation = ["biopython>=1.81", "scipy>=1.10", "requests>=2.28", "matplotlib>=3.7"]
+test = ["pytest>=8", "coverage>=7"]
+
+[project.scripts]
+assemblytrace = "assemblytrace.cli:cli_entry"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+assemblytrace = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
