@@ -17,10 +17,11 @@ examines the files to answer:
 3. **Where does an annotation go in another version?** GFF3/GTF, BED and VCF
    records are moved exactly through the events of the pair.
 
-Install this version from its source checkout or unpacked source archive:
+Install from PyPI, or from a source checkout or unpacked source archive
+(`python -m pip install .`):
 
 ```bash
-python -m pip install .
+python -m pip install assemblytrace
 assemblytrace --version
 assemblytrace scan /path/to/project --out-dir audit
 ```
