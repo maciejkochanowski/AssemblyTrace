@@ -77,137 +77,211 @@ def project_control(sc, graph, attributions, project, log):
 STALE_LOG10 = 1.5          # log10 likelihood ratio of the file's version over the latest that makes it stale
 
 
-def verdict(graph, attributions, control=None) -> dict:
-    findings = []
-    status = 'pass'
+SEVERITY_RANK = {'info': 0, 'review': 1, 'fail': 2}
+CODE = '\0'                # delimits a command or option inside a suggested action; NUL cannot occur in a path
+
+
+def _cmd(text):
+    return f'{CODE}{text}{CODE}'
+
+
+def assess(graph, attributions, control=None) -> dict:
+    """The findings of a scan, each with the severity it raises the verdict to and a suggested action.
+
+    Returns {'status', 'items', 'latest'}. Every item holds the finding text that ``verdict`` publishes, its
+    severity ('fail', 'review' or 'info'), the project files it concerns, a specific action, a general next
+    step (None for information only) and whether that step comes first (``first``: the other checks depend on
+    it). The report shows the severities and actions; scan.json keeps the texts.
+    """
+    items = []
     control = control or {}
+
+    def add(severity, text, action, step=None, files=(), first=False):
+        items.append({'severity': severity, 'text': text, 'action': action, 'step': step,
+                      'files': [f for f in files if f], 'first': first})
+
     errors = [i for i in control.get('integrity', []) if i['severity'] == 'error']
     if errors:
-        status = 'fail'
-        findings.append(f'{len(errors)} file integrity error(s): ' + '; '.join(f'{i["file"]} {i["code"]}' for i in errors[:8])
-                        + (' ...' if len(errors) > 8 else '') + '.')
+        add('fail', f'{len(errors)} file integrity error(s): ' + '; '.join(f'{i["file"]} {i["code"]}' for i in errors[:8])
+            + (' ...' if len(errors) > 8 else '') + '.',
+            'Replace each damaged file from a backup or its original source, or re-create it with the step that made '
+            'it. Where a checksum does not match, find out whether the file or the checksum list is out of date. '
+            'Then run the scan again.',
+            'Repair or re-create the damaged files, then run the scan again.', [i['file'] for i in errors])
     for r in control.get('reference_indexes', []):
         if r['status'] == 'stale':
-            status = 'fail'
-            findings.append(f'{r["index"]} indexes {r["index_version"]}, but the FASTA beside it is {r["fasta_version"]}: '
-                            'aligners using this index work on the old sequence.')
+            add('fail', f'{r["index"]} indexes {r["index_version"]}, but the FASTA beside it is {r["fasta_version"]}: '
+                'aligners using this index work on the old sequence.',
+                f'Rebuild {r["index"]} from {r.get("fasta") or "the FASTA beside it"} with the tool that made it, then '
+                'redo every alignment made with the old index.',
+                'Rebuild out-of-date reference indexes and redo the alignments made with them.', [r['index']])
     for c in control.get('claims', []):
         if c['verdict'] == 'contradicted':
-            status = 'fail'
-            findings.append(f'{c["artefact"]}: the workflow record ({", ".join(c["where"][:2])}) says it was made from '
-                            f'{", ".join(c["declared"])}, its content shows {c["observed"]} ({c["observed_status"]}).')
+            add('fail', f'{c["artefact"]}: the workflow record ({", ".join(c["where"][:2])}) says it was made from '
+                f'{", ".join(c["declared"])}, its content shows {c["observed"]} ({c["observed_status"]}).',
+                'Find out which reference was really used. Re-create the file from the version the record names, or '
+                'correct the record if the content is right.',
+                'Where a workflow record and a file disagree, find out which reference was used, then re-create the '
+                'file or correct the record.', [c['artefact']])
         elif c['verdict'] == 'contradicted_by_unlisted_reference':
-            status = 'fail'
-            findings.append(f'{c["artefact"]}: the workflow record ({", ".join(c["where"][:2])}) says it was made from '
-                            f'{", ".join(c["declared"])}, but its content fits no version in the project ({c["observed_status"]}).')
+            add('fail', f'{c["artefact"]}: the workflow record ({", ".join(c["where"][:2])}) says it was made from '
+                f'{", ".join(c["declared"])}, but its content fits no version in the project ({c["observed_status"]}).',
+                'The reference it was made from is not in the project. Add that reference, or re-create the file '
+                'from a version that is in the project.',
+                'Where a workflow record and a file disagree, find out which reference was used, then re-create the '
+                'file or correct the record.', [c['artefact']])
         elif c['verdict'] in ('conflicting_declarations', 'conflicting_evidence'):
-            status = 'review' if status == 'pass' else status
             what = 'workflow records name different versions' if c['verdict'] == 'conflicting_declarations' \
                 else 'its evidence groups favour different versions'
-            findings.append(f'{c["artefact"]}: {what} ({", ".join(c["declared"])} declared).')
+            add('review', f'{c["artefact"]}: {what} ({", ".join(c["declared"])} declared).',
+                'Find out which version the file was made from, keep one consistent record of it, and re-create the '
+                'file if needed.',
+                'Settle the files whose records or evidence name different versions.', [c['artefact']])
     for e in control.get('lineage_claims', []):
         if e['verdict'] == 'differs':
-            findings.append(f'{e["child"]} is recorded as made from {e["parent"]} ({e["where"]}), and elsewhere as made '
-                            f'from {e["inferred_parent"]}; the first record read was used.')
+            add('info', f'{e["child"]} is recorded as made from {e["parent"]} ({e["where"]}), and elsewhere as made '
+                f'from {e["inferred_parent"]}; the first record read was used.',
+                'Correct the workflow records so that each version names one source.')
     for c in control.get('copies', []):
         if c['status'] == 'differs':
-            status = 'fail'
-            findings.append(f'{c["copy"]} was recorded as a copy of {c["source"]} ({c["where"]}) but their contents differ.')
+            add('fail', f'{c["copy"]} was recorded as a copy of {c["source"]} ({c["where"]}) but their contents differ.',
+                f'Copy {c["source"]} again, or record the change made to {c["copy"]} after it was copied.',
+                'Re-copy files that no longer match the file they were copied from, or record the later change.',
+                [c['copy'], c['source']])
     for b in control.get('joint', {}).get('breaks', []):
-        if b['level'] == 'break':
-            status = 'fail'
-        else:
-            status = 'review' if status == 'pass' else status
         (fa, fb), (va, vb) = b['files'], b['versions']
-        findings.append(f'Derivation link {"broken" if b["level"] == "break" else "possibly broken"} '
-                        f'({b.get("where") or b["link"]}): {fa} is on {va} and {fb} on {vb} '
-                        f'(probability {b["probability_different"]:.3f} that they lie on different versions); one of the two '
-                        'was regenerated against another version without the other.')
+        add('fail' if b['level'] == 'break' else 'review',
+            f'Derivation link {"broken" if b["level"] == "break" else "possibly broken"} '
+            f'({b.get("where") or b["link"]}): {fa} is on {va} and {fb} on {vb} '
+            f'(probability {b["probability_different"]:.3f} that they lie on different versions); one of the two '
+            'was regenerated against another version without the other.',
+            f'Find out which of {fa} and {fb} is out of date and re-create it from the same version as the other '
+            '(normally the release).',
+            'Re-create linked files that were made from different versions, so that each chain of files uses one '
+            'version.', [fa, fb])
     rd = control.get('reads', {})
     for p in rd.get('pairs', []):
         if p['status'] != 'consistent':
-            status = 'fail' if p['status'] == 'inconsistent' else ('review' if status == 'pass' else status)
-            findings.append(f'Paired read files {p["pair"]}: {p["status"].replace("_", " ")}.')
+            add('fail' if p['status'] == 'inconsistent' else 'review',
+                f'Paired read files {p["pair"]}: {p["status"].replace("_", " ")}.',
+                'Check that both mate files come from the same run and are complete (the same number of reads with '
+                'the same names); copy or download them again if not.',
+                'Check the paired read files whose mates do not match.', [p.get('mate1'), p.get('mate2')])
     for q in rd.get('qc_reports', []):
         if q['status'] != 'matches':
-            status = 'review' if status == 'pass' else status
-            findings.append(f'{q["report"]} reports {q["read_count"]:,} reads; {q["status"].replace("_", " ")}.')
+            add('review', f'{q["report"]} reports {q["read_count"]:,} reads; {q["status"].replace("_", " ")}.',
+                f'Run the read QC again on the current read file, or find out which read file {q["report"]} describes.',
+                'Run read QC again where a report does not match its read file.', [q['report']])
     for s in rd.get('alignment_sources', []):
         if s.get('status') == 'reads_not_in_project':
-            findings.append(f'{s["alignment"]}: its reads come from no read file in the project.')
+            add('info', f'{s["alignment"]}: its reads come from no read file in the project.',
+                'Add the read files used for this alignment to the project, or note where they are kept.',
+                files=[s['alignment']])
     for s in control.get('stages', {}).get('stages_missing_latest', []):
-        status = 'review' if status == 'pass' else status
-        findings.append(f'Stage "{s["stage"].replace("_", " ")}" exists only for {", ".join(s["versions_with_files"])}, '
-                        f'not for the latest version {s["latest"]}.')
+        stage = s['stage'].replace('_', ' ')
+        add('review', f'Stage "{stage}" exists only for {", ".join(s["versions_with_files"])}, '
+            f'not for the latest version {s["latest"]}.',
+            f'Run the {stage} step again on the latest version {s["latest"]}; if an older version is the real '
+            f'release, declare it with {_cmd("--latest FILE")}.',
+            f'Run the steps that exist only for older versions again on the latest version {s["latest"]}, or declare '
+            f'the real release with {_cmd("--latest FILE")}.')
     if control.get('external_inputs'):
-        findings.append(f'{len(control["external_inputs"])} input file(s) named in workflow records are not in the project, e.g. '
-                        + ', '.join(control['external_inputs'][:3]) + '.')
+        add('info', f'{len(control["external_inputs"])} input file(s) named in workflow records are not in the project, e.g. '
+            + ', '.join(control['external_inputs'][:3]) + '.',
+            'Add these inputs to the project, or record where they are kept, so that the record of how the files '
+            'were made is complete.')
     versions = graph['versions']
-    if not versions:
-        return {'status': 'fail', 'summary': 'No assembly FASTA found in the project.', 'findings': [], 'latest_version': None}
+    if not versions:                             # nothing to check against: the verdict publishes no findings
+        return {'status': 'fail', 'items': [], 'latest': None}
     latest = graph.get('latest')
+    latest_files = next((v['files'] for v in versions if v['id'] == latest), [])
     if len(versions) > 1:
         basis = {'declared': 'declared as the release', 'recorded': 'the latest in the lineage the workflow records',
                  'ambiguous': 'taken as the latest, but this is ambiguous'}
-        findings.append(f'{len(versions)} distinct assembly versions found across {sum(len(v["files"]) for v in versions)} FASTA files; '
-                        f'{latest} is {basis.get(graph.get("latest_status"), "the latest")}.')
+        add('info', f'{len(versions)} distinct assembly versions found across {sum(len(v["files"]) for v in versions)} FASTA files; '
+            f'{latest} is {basis.get(graph.get("latest_status"), "the latest")}.',
+            'No action needed; this lists what was found.')
     if graph.get('latest_status') == 'ambiguous':
-        status = 'review' if status == 'pass' else status
-        findings.append(f'The latest version is ambiguous ({graph.get("latest_reason")}); declare it with --latest so '
-                        'files are checked against the release.')
+        example = (f', for example {_cmd("--latest " + latest_files[0])} if {latest} is the release'
+                   if latest_files else '')
+        add('review', f'The latest version is ambiguous ({graph.get("latest_reason")}); declare it with --latest so '
+            'files are checked against the release.',
+            f'Tell AssemblyTrace which assembly is the release: run the scan again with {_cmd("--latest FILE")}{example}.',
+            f'Declare the release by running the scan again with {_cmd("--latest FILE")}; the files are then '
+            'checked against it.', first=True)
     for v in versions:
         if v.get('layout_check') == 'not_supported_by_layout':
-            status = 'review' if status == 'pass' else status
-            findings.append(f'{v["id"]}: the workflow records {v["parent"]} as its source, but {v["id"]} has contigs or '
-                            f'header marks that {v["parent"]} lacks; check the record.')
+            add('review', f'{v["id"]}: the workflow records {v["parent"]} as its source, but {v["id"]} has contigs or '
+                f'header marks that {v["parent"]} lacks; check the record.',
+                f'Check the record that names {v["parent"]} as the source of {v["id"]}, and correct it if it is wrong.',
+                'Check the workflow records whose recorded source the sequences do not support.', v['files'])
         elif v.get('parent') is None and v.get('lineage_basis') is None and len(versions) > 1 and v.get('parent_candidates'):
-            findings.append(f'{v["id"]}: its source is not recorded and the layout does not single one out (could be '
-                            + ', '.join(v['parent_candidates']) + ').')
+            add('info', f'{v["id"]}: its source is not recorded and the layout does not single one out (could be '
+                + ', '.join(v['parent_candidates']) + ').',
+                'Keep the command that made each version (for example the polishing script or its log) in the '
+                'project, so that its source is recorded.')
     for v in versions:
         if len(v['files']) > 1:
-            findings.append(f'{v["id"]} is stored under {len(v["files"])} file names with identical content: ' + ', '.join(v['files']) + '.')
+            add('info', f'{v["id"]} is stored under {len(v["files"])} file names with identical content: ' + ', '.join(v['files']) + '.',
+                'No action needed if the copies are intended; otherwise keep one of them.')
         if v.get('parent_relation') == 'same_sequence_content':
-            findings.append(f'{v["id"]} has the same sequences as {v["parent"]} under different names or order.')
+            add('info', f'{v["id"]} has the same sequences as {v["parent"]} under different names or order.',
+                'No action needed if the renaming was intended; use one naming in the files made from it.')
     for p in graph['pairs']:
         if p.get('stretches'):
             st = p['stretches']
-            findings.append(f'{p["a"]} to {p["b"]}: {len(st)} stretch(es) differ beyond the local window '
-                            f'({sum(x["length_a"] for x in st):,} bases replaced by {sum(x["length_b"] for x in st):,}), e.g. '
-                            f'{st[0]["contig"]}:{st[0]["ref_pos"]:,}; each is one replacement event, the rest of the contig '
-                            'is compared base by base.')
+            add('info', f'{p["a"]} to {p["b"]}: {len(st)} stretch(es) differ beyond the local window '
+                f'({sum(x["length_a"] for x in st):,} bases replaced by {sum(x["length_b"] for x in st):,}), e.g. '
+                f'{st[0]["contig"]}:{st[0]["ref_pos"]:,}; each is one replacement event, the rest of the contig '
+                'is compared base by base.',
+                'No action needed; each replaced stretch is listed in events.tsv.')
         if p['unresolved']:
-            status = 'review' if status == 'pass' else status
-            findings.append(f'{p["a"]} to {p["b"]}: {len(p["unresolved"])} contig(s) diverge beyond the local window; run paf-changes with a minimap2 alignment for these.')
+            add('review', f'{p["a"]} to {p["b"]}: {len(p["unresolved"])} contig(s) diverge beyond the local window; run paf-changes with a minimap2 alignment for these.',
+                f'Align {p["a"]} and {p["b"]} with {_cmd("minimap2 -c --cs")} and run {_cmd("assemblytrace paf-changes")} '
+                'on the alignment for these contigs.',
+                f'Align the versions that differ too much to compare directly with minimap2, and run '
+                f'{_cmd("assemblytrace paf-changes")}.')
+    undecided_step = 'Find out which version the undecided files were made from, or re-create them from the release.'
     for r in attributions:
         a = r['attribution']
         if a['status'] in ('no_evidence', 'not_version_bound'):
             if a['status'] == 'no_evidence' and r['kind'] in VERSION_BOUND and len(versions) > 1:
-                status = 'review' if status == 'pass' else status
-                findings.append(f'{r["relpath"]}: no evidence distinguishes the versions for this file.')
+                add('review', f'{r["relpath"]}: no evidence distinguishes the versions for this file.',
+                    'Find out which version this file was made from: keep the command or log that made it in the '
+                    'project, or re-create it from the release.', undecided_step, [r['relpath']])
             continue
         best = a['best']
         if a['status'] in ('matches_no_version', 'inconsistent_with_every_version', 'conflicting_evidence') \
                 and r['kind'].split(':')[0] in VERSION_BOUND + ('bam', 'cram', 'sam', 'contig_table'):
-            status = 'review' if status == 'pass' else status
+            step = ('Find the references used for the files that fit no version in the project, or re-create those '
+                    'files from the release.')
             if a['status'] == 'conflicting_evidence':
                 why = '; '.join(f'{g} favours {a["groups"][g]["best"]}' for g in a.get('conflicting_groups', []))
-                findings.append(f'{r["relpath"]}: its evidence conflicts ({why}).')
+                add('review', f'{r["relpath"]}: its evidence conflicts ({why}).',
+                    'Parts of the file point to different versions; re-create it from one version (normally the release).',
+                    step, [r['relpath']])
             elif a.get('closest'):
                 c = a['closest']
-                findings.append(f'{r["relpath"]}: no version in the project explains it; closest {c["version"]}, with '
-                                f'{c["inconsistent"]} of {c["items"]} {c["group"].replace("_", " ")} items inconsistent '
-                                '(made from a version not kept, or mixed from several).')
+                add('review', f'{r["relpath"]}: no version in the project explains it; closest {c["version"]}, with '
+                    f'{c["inconsistent"]} of {c["items"]} {c["group"].replace("_", " ")} items inconsistent '
+                    '(made from a version not kept, or mixed from several).',
+                    'Find the assembly it was made from (it is not in the project) and add it, or re-create the file '
+                    'from the release.', step, [r['relpath']])
             else:
-                findings.append(f'{r["relpath"]}: it matches no version in the project (made from a reference not kept here).')
+                add('review', f'{r["relpath"]}: it matches no version in the project (made from a reference not kept here).',
+                    'Find the reference it was made from and add it to the project, or re-create the file from the '
+                    'release.', step, [r['relpath']])
             continue
         if a['status'] in ('weak', 'undecided'):
             cands = best if isinstance(best, list) else [best]
             if len(cands) > 1 and all(_same_content(graph, cands[0], c) for c in cands):
                 continue
-            status = 'review' if status == 'pass' else status
-            findings.append(f'{r["relpath"]}: attribution undecided ({a["status"]}).')
+            add('review', f'{r["relpath"]}: attribution undecided ({a["status"]}).',
+                'Nothing in this file separates the candidate versions. Keep the command or log that made it in the '
+                'project, or re-create it from the release.', undecided_step, [r['relpath']])
         elif isinstance(best, str) and latest and best != latest and not _same_content(graph, best, latest) \
                 and r['kind'] in VERSION_BOUND + ('bam', 'cram', 'sam'):
+            text = f'{r["relpath"]} belongs to {best} ({a["status"]}), not to the latest version {latest}.'
             if r['kind'] in VERSION_BOUND:
                 firm = graph.get('latest_status') in ('declared', 'recorded')
                 # stale when the reference's own bases, as the file restates them, rule the latest version out: a
@@ -216,12 +290,28 @@ def verdict(graph, attributions, control=None) -> dict:
                 against = (ll[best] - ll[latest]) / math.log(10) if best in ll and latest in ll else 0.0
                 stale = a['status'] in ('decisive', 'very_strong') or \
                     (a.get('basis') in ('content', 'content_sparse') and against >= STALE_LOG10)
-                status = 'fail' if firm and stale else ('review' if status == 'pass' else status)
-            findings.append(f'{r["relpath"]} belongs to {best} ({a["status"]}), not to the latest version {latest}.')
+                add('fail' if firm and stale else 'review', text,
+                    f'Re-create this file from the latest version {latest}; if {best} is the real release, declare it '
+                    f'with {_cmd("--latest FILE")}.',
+                    f'Re-create the files that were made from another version, this time from the latest version '
+                    f'{latest}, or declare the real release with {_cmd("--latest FILE")}.', [r['relpath']])
+            else:
+                add('info', text, f'If this alignment is still used, align the reads again to the latest version {latest}.',
+                    files=[r['relpath']])
+    worst = max((i['severity'] for i in items), key=SEVERITY_RANK.get, default='info')
+    return {'status': 'pass' if worst == 'info' else worst, 'items': items, 'latest': latest}
+
+
+def verdict(graph, attributions, control=None) -> dict:
+    if not graph['versions']:
+        return {'status': 'fail', 'summary': 'No assembly FASTA found in the project.', 'findings': [], 'latest_version': None}
+    found = assess(graph, attributions, control)
+    status = found['status']
     summary = {'pass': 'Every file is intact, every version-bound file is attributable, and nothing contradicts the latest assembly or the workflow records.',
                'review': 'Some relations could not be settled from the evidence, or a stage lacks the latest version; see findings.',
                'fail': 'At least one file is damaged, stale or contradicts its declared or linked provenance; see findings.'}[status]
-    return {'status': status, 'summary': summary, 'findings': findings, 'latest_version': latest}
+    return {'status': status, 'summary': summary, 'findings': [i['text'] for i in found['items']],
+            'latest_version': found['latest']}
 
 
 def _finite(x):
@@ -249,7 +339,9 @@ def _recorded_lineage(arts, project):
 
 
 def run_project(project, out_dir, *, k=31, threads=4, full_hash=False, name=None, quiet=False, latest=None,
-                license=None) -> dict:
+                license=None, command=None) -> dict:
+    """Scan a project and write every output. ``command``: the command line that started the scan, shown in the
+    provenance section of report.html only (scan.json is unchanged)."""
     project = Path(project).resolve()
     out = Path(out_dir)
     outputs = [out / n for n in OUTPUTS]
@@ -316,7 +408,7 @@ def run_project(project, out_dir, *, k=31, threads=4, full_hash=False, name=None
     result['verdict'] = verdict(result['graph'], attributions, control)
     out.mkdir(parents=True, exist_ok=True)
     atomic_write_text(out / 'scan.json', json.dumps(_finite(result), indent=1, ensure_ascii=False, allow_nan=False) + '\n')
-    atomic_write_text(out / 'report.html', render(result))
+    atomic_write_text(out / 'report.html', render(result, command=command))
     atomic_write_text(out / 'attribution.tsv', attribution_tsv(result))
     atomic_write_text(out / 'events.tsv', events_tsv(result))
     atomic_write_text(out / 'inventory.tsv', inventory_tsv(result))

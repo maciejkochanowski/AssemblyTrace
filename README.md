@@ -25,7 +25,7 @@ assemblytrace --version
 assemblytrace scan /path/to/project --out-dir audit
 ```
 
-The package version is `1.0.1`; the source commit and distribution hashes
+The package version is `1.1.0`; the source commit and distribution hashes
 identify the evaluated build. Installing an unpinned package from a public
 index does not select this checkout.
 
@@ -95,7 +95,9 @@ also with the state of its reading frame in the target), a feature inside an
 exact inversion is mirrored onto the other strand, and one whose end falls in
 a deleted span is reported unmapped.
 
-**Outputs.** `report.html`, `scan.json`, `attribution.tsv`, `events.tsv`,
+**Outputs.** `report.html` (the result in plain language with what to do
+next, the versions, the version of every file and the provenance of the run;
+self-contained, no network access), `scan.json`, `attribution.tsv`, `events.tsv`,
 `claims.tsv`, `inventory.tsv`, per lineage transition in `curation/` the
 changes as VCF and BED, `prov.json` (W3C PROV-JSON),
 `assemblytrace-ro-crate-metadata.json` (a detached RO-Crate 1.2 with a

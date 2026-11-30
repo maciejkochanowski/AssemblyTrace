@@ -140,7 +140,8 @@ def main(argv=None):
     if args.command=='scan':
         from .project import run_project
         r=run_project(args.project,args.out_dir,k=args.k,threads=args.threads,full_hash=args.full_hash,
-                      name=args.name,quiet=args.quiet,latest=args.latest,license=args.license)
+                      name=args.name,quiet=args.quiet,latest=args.latest,license=args.license,
+                      command=['assemblytrace',*argv])
         print(json.dumps({'status':r['verdict']['status'],'versions':len(r['graph']['versions']),
                           'artefacts':len(r['attributions']),'out_dir':args.out_dir}))
         return 2 if r['verdict']['status']=='fail' else (3 if args.fail_on_review and r['verdict']['status']=='review' else 0)

@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
-  "title": "AssemblyTrace 1.0.1",
-  "version": "1.0.1",
+  "title": "AssemblyTrace 1.1.0",
+  "version": "1.1.0",
   "publication_date": "2026-11-30",
   "access_right": "open",
   "description": "A genome project accumulates assembly versions (a draft, polishing rounds, curated and renamed copies for submission) and a directory of files made from one of them, and their metadata can be missing or inconsistent. AssemblyTrace gives every FASTA GA4GH refget sequence-collection digests and diffs versions without an external aligner, so that events from resolved comparisons rebuild the target sequence exactly. Annotations, proteins, alignments, variant calls and QC reports are assessed from reference-bound evidence, with separate likelihood ratios and posterior probabilities; files incompatible with every candidate are flagged and insufficient evidence remains unresolved. GFF3/GTF, BED and VCF records are moved exactly through the events of a version pair, and a scan writes W3C PROV-JSON, a detached RO-Crate and a lockfile. During development, validation used real Pseudoterranova decipiens assembly versions: the Identity Engine was re-run on three real Pseudoterranova decipiens assemblies, identity was rechecked on actual Pseudoterranova assembly versions (5,934 and 5,901 exact matches in two distinct comparisons), and a 160-window semi-synthetic challenge was built from authentic Pseudoterranova decipiens genome sequences (40 SNV, 40 INS, 40 DEL, 40 unchanged).",

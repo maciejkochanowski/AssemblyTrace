@@ -1,3 +1,16 @@
+# 1.1.0 — clearer HTML report (2026-11-30)
+
+- The `report.html` written by `assemblytrace scan` is rewritten for readers who do not program. It opens with the result (PASS, REVIEW or FAIL), its meaning in one sentence and the next steps to take, followed by key counts.
+- Findings are grouped into problems, points to review and notes, and each comes with a suggested action, for example declaring the release with `--latest`.
+- A table of assembly versions gives the file names, total length, number of sequences, a shortened seqcol digest with the full value, and which version is taken as the latest and why.
+- Differences between versions are summarised per pair in plain words (substitutions, insertions, deletions, identical contigs, contigs not compared).
+- A table of files gives each file's type, version (or undecided), strength of evidence, status and a short reason. Status colours carry text labels and border styles that remain distinguishable in greyscale.
+- A collapsible provenance section gives the run id, creation time (UTC), tool version and source hash, the command line and the SHA-256 of the input files; a glossary explains every status word used.
+- The probability matrix, content-class resolution, inventory, integrity, reference indexes, raw reads, declared versus observed provenance, derivation chains, stages per version and evidence per file remain under Technical details.
+- The page stays one self-contained file: inline CSS, no scripts, fonts or network resources, `<details>` for collapsing, print styles, light and dark colour schemes, scrollable tables on small screens. Every value from the project is HTML-escaped.
+- Severities and actions come from the same logic that writes the verdict (`project.assess`); `scan.json`, the TSV files, the other outputs, the CLI options and the exit codes are unchanged. `run_project` takes an optional `command`, shown in the report only.
+- New tests cover the report sections, escaping of hostile file names, the run identity and the absence of external resources.
+
 # 1.0.1 — audited repair (2026-11-11)
 
 Baseline: freeze-12, upstream commit `8b50b8e1f457768dc3528853daefefdbe45ecd9e`.

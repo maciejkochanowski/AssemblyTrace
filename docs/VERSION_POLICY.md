@@ -1,6 +1,7 @@
 # Version policy
 
-The repair source is version **1.0.1**. A change to released behavior requires
+The source is version **1.1.0**, which follows the audited repair 1.0.1 with a
+clearer HTML report. A change to released behavior requires
 a new package version; different source trees are not distributed as
 interchangeable builds of `1.0.0`. The source commit, actual source digest,
 environment and SHA-256 hashes of distribution files identify the evaluated

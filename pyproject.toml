@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "assemblytrace"
-version = "1.0.1"
+version = "1.1.0"
 description = "Assembly-version compatibility, seqcol identity, reconstructable differences, annotation transfer, PROV and RO-Crate exports"
 readme = "README.md"
 dependencies = ["biopython>=1.81,<2", "pysam>=0.22; platform_system != 'Windows'"]
