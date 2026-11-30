@@ -32,6 +32,16 @@ index does not select this checkout.
 Linux, macOS and Windows, Python 3.10 or newer; Biopython and, except on
 Windows, pysam (MD tags of indexed BAM) are the dependencies.
 
+## Use it in your browser
+
+<https://maciejkochanowski.github.io/AssemblyTrace/> runs `scan` and `diff`
+without installing anything: choose a project folder, several files or two
+FASTA files, or try the bundled example, and download the report and all
+outputs as a ZIP. Your files are read inside the browser tab by Python
+compiled to WebAssembly (Pyodide) and are never uploaded. Browser memory
+limits the data size, so use the command-line tool for large genomes. The page
+lives in `web/` and is published by `.github/workflows/pages.yml`.
+
 ## Commands
 
 | Command | What it does |

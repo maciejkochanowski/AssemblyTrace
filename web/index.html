@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Run AssemblyTrace in your browser: find the assembly versions of a genome project, how they differ and which version each file was made from. Your files never leave your computer.">
+<title>AssemblyTrace in your browser</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tools</a>
+
+<header class="site">
+  <div class="wrap">
+    <p class="brand">AssemblyTrace</p>
+    <h1>Audit genome assembly versions in your browser</h1>
+    <p class="lede">Find which assembly versions a genome project holds, how exactly they differ, and which version
+      each annotation, alignment and QC report was made from. This page runs the AssemblyTrace command-line tool
+      for you, with nothing to install.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="privacy" aria-labelledby="privacy-h">
+    <h2 id="privacy-h">Your files stay on your computer</h2>
+    <p>Everything runs inside this browser tab. The files you choose are read by Python running in WebAssembly
+      (Pyodide) and are never uploaded or sent anywhere; closing the tab discards them. The page downloads only
+      the Python runtime from the jsDelivr CDN and AssemblyTrace itself from this site. There are no trackers,
+      no analytics and no cookies.</p>
+    <p class="note">When you choose a folder, your browser may ask whether to &ldquo;upload&rdquo; its files.
+      That only lets this page read them; nothing leaves your computer.</p>
+  </section>
+
+  <div id="engine" class="engine" data-state="loading" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="engine-text">Starting the Python runtime.</span>
+  </div>
+
+  <section class="card" id="audit" aria-labelledby="audit-h">
+    <h2 id="audit-h">Audit a project</h2>
+    <p>Choose the folder of a genome project, or several of its files. AssemblyTrace finds the assembly versions
+      (FASTA files), compares them, and checks every other file (GFF3 or GTF annotations, proteins, SAM or BAM
+      alignments, VCF, QUAST and BUSCO reports, workflow scripts) against them. This is the same as running
+      <code>assemblytrace scan PROJECT --out-dir AUDIT</code>.</p>
+    <div class="pickers">
+      <div class="picker" id="folder-picker">
+        <label for="folder">A project folder</label>
+        <input id="folder" type="file" webkitdirectory multiple>
+      </div>
+      <div class="picker">
+        <label for="files">Or individual files</label>
+        <input id="files" type="file" multiple>
+      </div>
+    </div>
+    <p id="selection" class="selection" aria-live="polite">No files chosen.</p>
+    <div class="actions">
+      <button id="run-audit" type="button" class="primary" disabled>Run the audit</button>
+      <button id="run-example" type="button" disabled>Try the example project</button>
+    </div>
+    <div id="audit-progress" class="progress" role="status" aria-live="polite" hidden></div>
+    <div id="audit-result" class="result" tabindex="-1" hidden></div>
+  </section>
+
+  <section class="card" id="compare" aria-labelledby="compare-h">
+    <h2 id="compare-h">Compare two assembly versions</h2>
+    <p>Choose two FASTA files of the same assembly, such as a draft and its polished copy. AssemblyTrace lists
+      every difference (single-base changes, insertions, deletions and larger replacements) without an external
+      aligner. This is the same as running <code>assemblytrace diff A B</code>.</p>
+    <div class="pickers">
+      <div class="picker">
+        <label for="fasta-a">Earlier version (FASTA, may be gzipped)</label>
+        <input id="fasta-a" type="file">
+      </div>
+      <div class="picker">
+        <label for="fasta-b">Later version (FASTA, may be gzipped)</label>
+        <input id="fasta-b" type="file">
+      </div>
+    </div>
+    <div class="actions">
+      <button id="run-diff" type="button" class="primary" disabled>Compare</button>
+      <button id="run-diff-example" type="button" disabled>Compare the example pair</button>
+    </div>
+    <div id="diff-progress" class="progress" role="status" aria-live="polite" hidden></div>
+    <div id="diff-result" class="result" tabindex="-1" hidden></div>
+  </section>
+
+  <section class="card" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">Good to know</h2>
+    <ul class="plain">
+      <li><strong>Memory.</strong> The analysis runs in the memory of this tab, which WebAssembly limits to a few
+        gigabytes. Bacterial, fungal and other small or medium genome projects work well. Large genomes (hundreds
+        of megabases or more) and big alignment files can be slow or run out of memory; use the command-line tool
+        for those.</li>
+      <li><strong>Speed.</strong> Python in the browser runs several times slower than on the command line and
+        uses one processor core. The first visit also downloads about 20 MB, which the browser keeps for later
+        visits.</li>
+      <li><strong>Same tool.</strong> The page runs the AssemblyTrace package unchanged; its version is shown at the
+        bottom of the page. BAM and CRAM files load pysam as well (about 7 MB).</li>
+      <li><strong>Nothing is stored.</strong> Results stay in memory until you download them or close the tab.
+        The report preview runs without scripts or external content; the downloaded report.html is the full
+        file.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>AssemblyTrace <span id="version">(loading)</span> by Maciej Kochanowski, released under the
+      <a href="https://github.com/maciejkochanowski/AssemblyTrace/blob/main/LICENSE">MIT licence</a>.</p>
+    <ul class="links">
+      <li><a href="https://github.com/maciejkochanowski/AssemblyTrace">Source code and command-line tool on GitHub</a></li>
+      <li>Archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24668119">doi:10.5281/zenodo.24668119</a>
+        (all versions: <a href="https://doi.org/10.5281/zenodo.24668118">doi:10.5281/zenodo.24668118</a>)</li>
+    </ul>
+    <p id="runtime" class="muted"></p>
+  </div>
+</footer>
+</body>
+</html>

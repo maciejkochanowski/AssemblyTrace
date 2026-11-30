@@ -1,0 +1,13 @@
+{
+  "name": "assemblytrace-web-smoke-test",
+  "private": true,
+  "description": "Runs the browser page's Python side under Node with the pinned Pyodide version.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node smoke_node.mjs ../../_site"
+  },
+  "devDependencies": {
+    "pyodide": "314.0.8"
+  }
+}
