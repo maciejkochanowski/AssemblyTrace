@@ -120,6 +120,17 @@ h1 {
   font-size: 1.08rem;
   color: var(--muted);
 }
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0.9rem 0 0;
+  font-weight: 600;
+}
+.topnav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: none;
+}
 
 footer.site {
   margin-top: 2.5rem;

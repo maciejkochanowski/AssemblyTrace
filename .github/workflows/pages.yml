@@ -28,7 +28,7 @@ jobs:
           node-version: "22"
       - name: Build the wheel
         run: |
-          python -m pip install build
+          python -m pip install build markdown==3.11.4
           python -m build --wheel --outdir dist
       - name: Assemble the site
         run: python web/build_site.py --wheel "dist/assemblytrace-*-py3-none-any.whl" --out _site

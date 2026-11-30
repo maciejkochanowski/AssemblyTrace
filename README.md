@@ -1,5 +1,9 @@
 # AssemblyTrace
 
+**[User guide](https://maciejkochanowski.github.io/AssemblyTrace/guide/)**: how to use AssemblyTrace in the
+browser, on the command line and from Python, and how to read its report
+([also in this repository](https://github.com/maciejkochanowski/AssemblyTrace/blob/main/docs/guide/GUIDE.md)).
+
 A genome project accumulates assembly versions (a draft, polishing rounds,
 curated and renamed copies for submission) and a directory of files made from
 one of them. Their metadata can be missing or inconsistent. AssemblyTrace
